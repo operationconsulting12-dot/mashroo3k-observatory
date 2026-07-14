@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Source {
+  id            String   @id @default(cuid())
+  name          String
+  baseUrl       String
+  connectorType String
+  isEnabled     Boolean  @default(true)
+  lastSyncAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  newsItems NewsItem[]
+}
+
+model NewsItem {
+  id              String   @id @default(cuid())
+  title           String
+  officialSummary String
+  agencyName      String
+  sourceUrl       String
+  publishedAt     DateTime
+  sector          String?
+  topics          String[]
+  contentHash     String   @unique
+  sourceId        String
+  createdAt       DateTime @default(now())
+
+  source Source @relation(fields: [sourceId], references: [id])
+  analysis NewsAnalysis?
+}
+
+model NewsAnalysis {
+  id            String   @id @default(cuid())
+  newsId        String   @unique
+  salesMeaning  String
+  clientImpact  String
+  confidence    Int
+  createdAt     DateTime @default(now())
+
+  news NewsItem @relation(fields: [newsId], references: [id])
+}

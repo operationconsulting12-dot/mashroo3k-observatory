@@ -1,0 +1,35 @@
+mashroo3k-observatory/
+├── src/
+│   ├── app/
+│   │   ├── (dashboard)/
+│   │   │   ├── page.tsx
+│   │   │   ├── news/
+│   │   │   │   └── page.tsx
+│   │   │   └── opportunities/
+│   │   │       └── page.tsx
+│   │   ├── api/
+│   │   │   ├── news/
+│   │   │   │   └── route.ts
+│   │   │   └── sync/
+│   │   │       └── route.ts
+│   │   ├── layout.tsx
+│   │   └── globals.css
+│   ├── components/
+│   │   └── common/
+│   │       ├── Header.tsx
+│   │       ├── Sidebar.tsx
+│   │       ├── NewsCard.tsx
+│   │       └── StatsCards.tsx
+│   └── lib/
+│       ├── db/
+│       │   └── prisma.ts
+│       └── utils/
+│           └── hash.ts
+├── prisma/
+│   └── schema.prisma
+├── package.json
+├── .env.example
+├── tsconfig.json
+├── tailwind.config.js
+├── next.config.js
+└── README.md

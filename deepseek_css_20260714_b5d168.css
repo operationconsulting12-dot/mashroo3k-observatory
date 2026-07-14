@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-mashroo3k-border;
+  }
+  body {
+    @apply bg-mashroo3k-background text-gray-900 font-arabic antialiased;
+    direction: rtl;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-mashroo3k-border p-6;
+  }
+  .btn-primary {
+    @apply bg-mashroo3k-primary text-white px-4 py-2 rounded-lg hover:bg-mashroo3k-primaryDark transition-colors;
+  }
+}
